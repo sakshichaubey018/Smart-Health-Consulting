@@ -122,6 +122,12 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
     gender,
     password,
     doctorDepartment,
+    specialization,
+    experience,
+    fees,
+    location,
+    bio,
+    availability,
   } = req.body;
   if (
     !firstName ||
@@ -155,6 +161,14 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
       new ErrorHandler("Failed To Upload Doctor Avatar To Cloudinary", 500)
     );
   }
+  let parsedAvailability = [];
+  if (availability) {
+    try {
+      parsedAvailability = typeof availability === "string" ? JSON.parse(availability) : availability;
+    } catch (e) {
+      parsedAvailability = [];
+    }
+  }
   const doctor = await User.create({
     firstName,
     lastName,
@@ -166,6 +180,12 @@ export const addNewDoctor = catchAsyncErrors(async (req, res, next) => {
     password,
     role: "Doctor",
     doctorDepartment,
+    specialization: specialization || "",
+    experience: experience ? Number(experience) : 0,
+    fees: fees ? Number(fees) : 0,
+    location: location || "",
+    bio: bio || "",
+    availability: parsedAvailability,
     docAvatar: {
       public_id: cloudinaryResponse.public_id,
       url: cloudinaryResponse.secure_url,
@@ -220,4 +240,53 @@ export const logoutPatient = catchAsyncErrors(async (req, res, next) => {
       success: true,
       message: "Patient Logged Out Successfully.",
     });
+});
+
+// Get a single doctor's full profile
+export const getDoctorById = catchAsyncErrors(async (req, res, next) => {
+  const { id } = req.params;
+  const doctor = await User.findOne({ _id: id, role: "Doctor" }).select(
+    "-password"
+  );
+  if (!doctor) {
+    return next(new ErrorHandler("Doctor not found!", 404));
+  }
+  res.status(200).json({ success: true, doctor });
+});
+
+// Search & filter doctors
+export const searchDoctors = catchAsyncErrors(async (req, res, next) => {
+  const { specialty, minRating, location, day } = req.query;
+  const query = { role: "Doctor" };
+  if (specialty) query.doctorDepartment = { $regex: specialty, $options: "i" };
+  if (location) query.location = { $regex: location, $options: "i" };
+  if (minRating) query.rating = { $gte: parseFloat(minRating) };
+  if (day)
+    query.availability = { $elemMatch: { day: { $regex: day, $options: "i" } } };
+  const doctors = await User.find(query).select("-password");
+  res.status(200).json({ success: true, doctors });
+});
+
+// Rate a doctor (patient only, after visiting)
+export const rateDoctor = catchAsyncErrors(async (req, res, next) => {
+  const { id } = req.params;
+  const { rating } = req.body;
+  if (!rating || rating < 1 || rating > 5) {
+    return next(new ErrorHandler("Rating must be between 1 and 5!", 400));
+  }
+  const doctor = await User.findOne({ _id: id, role: "Doctor" });
+  if (!doctor) {
+    return next(new ErrorHandler("Doctor not found!", 404));
+  }
+  const newTotal = doctor.totalRatings + 1;
+  const newRating =
+    (doctor.rating * doctor.totalRatings + Number(rating)) / newTotal;
+  doctor.rating = Math.round(newRating * 10) / 10;
+  doctor.totalRatings = newTotal;
+  await doctor.save();
+  res.status(200).json({
+    success: true,
+    message: "Rating submitted successfully!",
+    rating: doctor.rating,
+  });
 });

@@ -74,8 +74,8 @@ const Departments = () => {
           removeArrowOnDeviceType={[
             // "superLargeDesktop",
             // "desktop",
-            "tablet",
-            "mobile",
+            "medium",
+            "small",
           ]}
         >
           {departmentsArray.map((depart, index) => {

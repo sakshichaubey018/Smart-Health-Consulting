@@ -12,6 +12,11 @@ import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import { Context } from "./main";
 import Login from "./Pages/Login";
+import AIChatBox from "./components/AIChatBox";
+import DoctorList from "./Pages/DoctorList";
+import DoctorProfile from "./Pages/DoctorProfile";
+import MyAppointments from "./Pages/MyAppointments";
+
 const App = () => {
   const { isAuthenticated, setIsAuthenticated, setUser } =
     useContext(Context);
@@ -45,8 +50,12 @@ const App = () => {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/doctors" element={<DoctorList />} />
+          <Route path="/doctors/:id" element={<DoctorProfile />} />
+          <Route path="/my-appointments" element={<MyAppointments />} />
         </Routes>
         <Footer />
+        <AIChatBox />
         <ToastContainer position="top-center" />
       </Router>
     </>

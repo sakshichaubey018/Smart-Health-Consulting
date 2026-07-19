@@ -21,8 +21,8 @@ const appointmentSchema = new mongoose.Schema({
   phone: {
     type: String,
     required: [true, "Phone Is Required!"],
-    minLength: [11, "Phone Number Must Contain Exact 11 Digits!"],
-    maxLength: [11, "Phone Number Must Contain Exact 11 Digits!"],
+    minLength: [10, "Phone Number Must Contain Exact 10 Digits!"],
+    maxLength: [10, "Phone Number Must Contain Exact 10 Digits!"],
   },
   nic: {
     type: String,
@@ -76,8 +76,24 @@ const appointmentSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ["Pending", "Accepted", "Rejected"],
+    enum: ["Pending", "Accepted", "Rejected", "Cancelled", "Rescheduled"],
     default: "Pending",
+  },
+  doctorNote: {
+    type: String,
+    default: "",
+  },
+  rescheduledDate: {
+    type: String,
+    default: "",
+  },
+  cancelReason: {
+    type: String,
+    default: "",
+  },
+  patientNotified: {
+    type: Boolean,
+    default: false,
   },
 });
 

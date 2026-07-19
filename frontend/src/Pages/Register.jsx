@@ -58,8 +58,7 @@ const Register = () => {
         <h2>Sign Up</h2>
         <p>Please Sign Up To Continue</p>
         <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Placeat culpa
-          voluptas expedita itaque ex, totam ad quod error?
+          Register an account with ZeeCare Medical Institute to consult with our medical specialists, request appointments online, and track your clinical bookings.
         </p>
         <form onSubmit={handleRegistration}>
           <div>

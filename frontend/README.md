@@ -1,8 +1,20 @@
-# React + Vite
+# Smart Health Consulting - Patient Portal (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the patient-facing web application built using React and Vite. It contains all patient dashboards, reservation forms, and interactive customer help interfaces.
 
-Currently, two official plugins are available:
+## 🚀 Key Additions
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### AI Chat Box Component
+- Located in [AIChatBox.jsx](file:///c:/Sakshi%20coding/Smart%20Health%20Consulting/frontend/src/components/AIChatBox.jsx)
+- A floating chat panel rendered globally on all patient routes.
+- Simulates real-time clinical assistants using natural language response mappings and typewriter streaming effects.
+
+## ⚙️ Development Startup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Start the hot-reloading development server:
+   ```bash
+   npm run dev
+   ```

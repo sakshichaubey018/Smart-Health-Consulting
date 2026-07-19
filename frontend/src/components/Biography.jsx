@@ -11,26 +11,10 @@ const Biography = ({imageUrl}) => {
           <p>Biography</p>
           <h3>Who We Are</h3>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus
-            blanditiis sequi aperiam. Debitis fugiat harum ex maxime illo
-            consequatur mollitia voluptatem omnis nihil nesciunt beatae esse
-            ipsam, sapiente totam aspernatur porro ducimus aperiam nisi. Ex
-            magnam voluptatum consectetur reprehenderit fugiat recusandae aut
-            similique illum natus velit, praesentium nostrum nesciunt. Deleniti,
-            nesciunt laboriosam totam iusto!
+            At ZeeCare Medical Institute, we believe that health is the foundation of a vibrant life. Founded with a vision to revolutionize clinical healthcare, our institute integrates advanced diagnostic technologies with compassionate patient care.
           </p>
-          <p>We are all in 2024!</p>
-          <p>We are working on a MERN STACK PROJECT.</p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolores
-            assumenda exercitationem accusamus sit repellendus quo optio dolorum
-            corporis corrupti. Quas similique vel minima veniam tenetur
-            obcaecati atque magni suscipit laboriosam! Veniam vitae minus nihil
-            cupiditate natus provident. Ex illum quasi pariatur odit nisi
-            voluptas illo qui ipsum mollitia. Libero, assumenda?
-          </p>
-          <p>Lorem ipsum dolor sit amet!</p>
-          <p>Coding is fun!</p>
+          <p>We are dedicated to providing world-class medical services across multiple specialties including Pediatrics, Cardiology, Neurology, and Orthopedics. Our board-certified specialists work collaboratively to ensure every patient receives personalized and comprehensive care.</p>
+          <p>We pride ourselves on our state-of-the-art infrastructure, patient-centric workflow, and a team that genuinely listens. Whether booking a routine consultation or managing complex treatments, ZeeCare is your trusted partner in health and wellness.</p>
         </div>
       </div>
     </>

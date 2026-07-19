@@ -2,8 +2,12 @@ import axios from "axios";
 import React, { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import { useLocation } from "react-router-dom";
 
 const AppointmentForm = () => {
+  const locationState = useLocation();
+  const preselectedDoctor = locationState.state?.doctor;
+
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
@@ -42,6 +46,14 @@ const AppointmentForm = () => {
     };
     fetchDoctors();
   }, []);
+
+  useEffect(() => {
+    if (preselectedDoctor) {
+      setDepartment(preselectedDoctor.doctorDepartment || preselectedDoctor.specialization || "Pediatrics");
+      setDoctorFirstName(preselectedDoctor.firstName);
+      setDoctorLastName(preselectedDoctor.lastName);
+    }
+  }, [preselectedDoctor]);
   const handleAppointment = async (e) => {
     e.preventDefault();
     try {
@@ -186,11 +198,20 @@ const AppointmentForm = () => {
                 ))}
             </select> */}
             <select
-              value={JSON.stringify({
-                firstName: doctorFirstName,
-                lastName: doctorLastName,
-              })}
+              value={
+                doctorFirstName && doctorLastName
+                  ? JSON.stringify({
+                      firstName: doctorFirstName,
+                      lastName: doctorLastName,
+                    })
+                  : ""
+              }
               onChange={(e) => {
+                if (!e.target.value) {
+                  setDoctorFirstName("");
+                  setDoctorLastName("");
+                  return;
+                }
                 const { firstName, lastName } = JSON.parse(e.target.value);
                 setDoctorFirstName(firstName);
                 setDoctorLastName(lastName);

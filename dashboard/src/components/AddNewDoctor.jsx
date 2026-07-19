@@ -19,6 +19,17 @@ const AddNewDoctor = () => {
   const [docAvatar, setDocAvatar] = useState("");
   const [docAvatarPreview, setDocAvatarPreview] = useState("");
 
+  const [specialization, setSpecialization] = useState("");
+  const [experience, setExperience] = useState("");
+  const [fees, setFees] = useState("");
+  const [location, setLocation] = useState("");
+  const [bio, setBio] = useState("");
+  const [availability, setAvailability] = useState([]);
+  
+  const [newDay, setNewDay] = useState("Monday");
+  const [newStartTime, setNewStartTime] = useState("09:00");
+  const [newEndTime, setNewEndTime] = useState("17:00");
+
   const navigateTo = useNavigate();
 
   const departmentsArray = [
@@ -43,6 +54,18 @@ const AddNewDoctor = () => {
     };
   };
 
+  const addAvailabilitySlot = (e) => {
+    e.preventDefault();
+    setAvailability((prev) => [
+      ...prev,
+      { day: newDay, startTime: newStartTime, endTime: newEndTime }
+    ]);
+  };
+
+  const removeAvailabilitySlot = (indexToRemove) => {
+    setAvailability((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+  };
+
   const handleAddNewDoctor = async (e) => {
     e.preventDefault();
     try {
@@ -57,6 +80,13 @@ const AddNewDoctor = () => {
       formData.append("gender", gender);
       formData.append("doctorDepartment", doctorDepartment);
       formData.append("docAvatar", docAvatar);
+      formData.append("specialization", specialization);
+      formData.append("experience", experience);
+      formData.append("fees", fees);
+      formData.append("location", location);
+      formData.append("bio", bio);
+      formData.append("availability", JSON.stringify(availability));
+
       await axios
         .post("http://localhost:5000/api/v1/user/doctor/addnew", formData, {
           withCredentials: true,
@@ -74,6 +104,12 @@ const AddNewDoctor = () => {
           setDob("");
           setGender("");
           setPassword("");
+          setSpecialization("");
+          setExperience("");
+          setFees("");
+          setLocation("");
+          setBio("");
+          setAvailability([]);
         });
     } catch (error) {
       toast.error(error.response.data.message);
@@ -156,7 +192,7 @@ const AddNewDoctor = () => {
                   setDoctorDepartment(e.target.value);
                 }}
               >
-                <option value="">Select Department</option>
+                <option value="">Select Department/Specialty</option>
                 {departmentsArray.map((depart, index) => {
                   return (
                     <option value={depart} key={index}>
@@ -165,6 +201,69 @@ const AddNewDoctor = () => {
                   );
                 })}
               </select>
+              <input
+                type="text"
+                placeholder="Doctor's Specialization (e.g. Pediatric Surgeon)"
+                value={specialization}
+                onChange={(e) => setSpecialization(e.target.value)}
+              />
+              <input
+                type="number"
+                placeholder="Years of Experience"
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+              />
+              <input
+                type="number"
+                placeholder="Consultation Fee ($)"
+                value={fees}
+                onChange={(e) => setFees(e.target.value)}
+              />
+              <input
+                type="text"
+                placeholder="Clinic Location (City, Country)"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+              />
+              <textarea
+                placeholder="Brief Biography / Bio"
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                rows={3}
+                style={{ width: "100%", padding: "12px 15px", borderRadius: "5px", border: "1px solid #ccc", outline: "none", fontSize: "14px", color: "#333", background: "#fff", boxSizing: "border-box", marginBottom: "10px" }}
+              />
+
+              {/* Availability Slot Builder */}
+              <div style={{ border: "1px solid #e0e0e0", borderRadius: "10px", padding: "15px", margin: "15px 0", textAlign: "left" }}>
+                <h5 style={{ margin: "0 0 10px 0", color: "#333", fontWeight: 700, fontSize: "14px" }}>Weekly Availability Schedule</h5>
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", marginBottom: "12px" }}>
+                  <select value={newDay} onChange={(e) => setNewDay(e.target.value)} style={{ flex: 1, padding: "8px", borderRadius: "6px", border: "1px solid #ccc", background: "#fff", height: "38px" }}>
+                    <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                    <option value="Wednesday">Wednesday</option>
+                    <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                  </select>
+                  <input type="time" value={newStartTime} onChange={(e) => setNewStartTime(e.target.value)} style={{ padding: "8px", borderRadius: "6px", border: "1px solid #ccc", height: "38px" }} />
+                  <input type="time" value={newEndTime} onChange={(e) => setNewEndTime(e.target.value)} style={{ padding: "8px", borderRadius: "6px", border: "1px solid #ccc", height: "38px" }} />
+                  <button type="button" onClick={addAvailabilitySlot} style={{ background: "#9083d5", color: "#fff", border: "none", padding: "8px 12px", borderRadius: "6px", cursor: "pointer", fontSize: "12px", height: "38px", fontWeight: "700" }}>+ Add Slot</button>
+                </div>
+                {availability.length > 0 ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                    {availability.map((item, idx) => (
+                      <div key={idx} style={{ display: "flex", justifyContent: "space-between", background: "#f8f9fa", padding: "8px 12px", borderRadius: "6px", fontSize: "13px", alignItems: "center", border: "1px solid #eee" }}>
+                        <span><strong>{item.day}:</strong> {item.startTime} - {item.endTime}</span>
+                        <button type="button" onClick={() => removeAvailabilitySlot(idx)} style={{ background: "none", border: "none", color: "#e74c3c", cursor: "pointer", fontWeight: "700", fontSize: "14px" }}>✕</button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p style={{ color: "#aaa", fontSize: "12px", margin: 0, fontStyle: "italic" }}>No availability slots added yet.</p>
+                )}
+              </div>
+
               <button type="submit">Register New Doctor</button>
             </div>
           </div>

@@ -4,6 +4,7 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { Context } from "../main";
+import NotificationBell from "./NotificationBell";
 
 const Navbar = () => {
   const [show, setShow] = useState(false);
@@ -40,17 +41,28 @@ const Navbar = () => {
             <Link to={"/"} onClick={() => setShow(!show)}>
               Home
             </Link>
+            <Link to={"/doctors"} onClick={() => setShow(!show)}>
+              Find Doctors
+            </Link>
             <Link to={"/appointment"} onClick={() => setShow(!show)}>
               Appointment
             </Link>
+            {isAuthenticated && (
+              <Link to={"/my-appointments"} onClick={() => setShow(!show)}>
+                My Appointments
+              </Link>
+            )}
             <Link to={"/about"} onClick={() => setShow(!show)}>
               About Us
             </Link>
           </div>
           {isAuthenticated ? (
-            <button className="logoutBtn btn" onClick={handleLogout}>
-              LOGOUT
-            </button>
+            <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+              <NotificationBell />
+              <button className="logoutBtn btn" onClick={handleLogout}>
+                LOGOUT
+              </button>
+            </div>
           ) : (
             <button className="loginBtn btn" onClick={goToLogin}>
               LOGIN
